@@ -125,7 +125,7 @@ type Series struct {
 
 ### 4.8. ReadingStatus
 
-Статус записи на полке. 1-to-many к ShelfItem. Стартовый набор: хочу прочитать, читаю, прочитал.
+Статус записи на полке. 1-to-many к ShelfItem. Стартовый набор: хочу прочитать, читаю, прочитал, бросил.
 
 ```
 type ReadingStatus struct {
