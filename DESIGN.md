@@ -140,10 +140,12 @@ type ReadingStatus struct {
 
 ```
 type ShelfItem struct {
-	ID       long
-	UserID   long // many-to-1 к User
-	BookID   long // many-to-1 к Book
-	StatusID long // many-to-1 к ReadingStatus
+	ID       	long
+	UserID   	long // many-to-1 к User
+	BookID   	long // many-to-1 к Book
+	StatusID 	long // many-to-1 к ReadingStatus
+	StartDate 	*Date
+	FinishDate 	*Date
 }
 ```
 
