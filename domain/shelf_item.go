@@ -2,7 +2,10 @@ package domain
 
 import "errors"
 
-var ErrNegativePageValue = errors.New("page value must not be negative")
+var (
+	ErrNegativePageValue = errors.New("page value must not be negative")
+	ErrPageExceedsTotal  = errors.New("page value exceeds total pages")
+)
 
 func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, error) {
 	if page < 0 {

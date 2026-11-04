@@ -20,6 +20,13 @@ func TestUpdateTextProgressErrors(t *testing.T) {
 			page:    -1,
 			wantErr: ErrNegativePageValue,
 		},
+		{
+			name:    "page exceeds total",
+			item:    ShelfItem{},
+			book:    TextBook{TotalPages: 100},
+			page:    101,
+			wantErr: ErrPageExceedsTotal,
+		},
 	}
 
 	for _, tt := range tests {
