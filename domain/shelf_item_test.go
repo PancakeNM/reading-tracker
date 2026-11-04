@@ -52,3 +52,48 @@ func TestUpdateTextProgressErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestUpdateTextProgress(t *testing.T) {
+	tests := []struct {
+		name    string
+		item    ShelfItem
+		book    TextBook
+		page    int
+		wantLog *ReadingLog
+	}{
+		{
+			name:    "regular page",
+			item:    ShelfItem{UserID: 1, BookID: 2, StatusID: StatusReading},
+			book:    TextBook{TotalPages: 100},
+			page:    50,
+			wantLog: &ReadingLog{UserID: 1, BookID: 2, Page: new(50)},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			log, err := tt.item.UpdateTextProgress(tt.book, tt.page)
+			if err != nil {
+				t.Fatalf("UpdateTextProgress(page=%d) error = %v, want nil", tt.page, err)
+			}
+			if tt.wantLog == nil {
+				if log != nil {
+					t.Errorf("UpdateTextProgress(page=%d) returned a log, want nil", tt.page)
+				}
+				return
+			}
+			if log == nil {
+				t.Fatalf("UpdateTextProgress(page=%d) returned nil log, want a log", tt.page)
+			}
+			if log.UserID != tt.wantLog.UserID || log.BookID != tt.wantLog.BookID {
+				t.Errorf("log UserID/BookID = %d/%d, want %d/%d", log.UserID, log.BookID, tt.wantLog.UserID, tt.wantLog.BookID)
+			}
+			if log.Page == nil || *log.Page != *tt.wantLog.Page {
+				t.Errorf("log Page = %v, want %d", log.Page, *tt.wantLog.Page)
+			}
+			if log.Date.IsZero() {
+				t.Errorf("log Date is not set")
+			}
+		})
+	}
+}
