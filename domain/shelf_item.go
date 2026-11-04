@@ -11,5 +11,8 @@ func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, er
 	if page < 0 {
 		return nil, ErrNegativePageValue
 	}
+	if page > book.TotalPages {
+		return nil, ErrPageExceedsTotal
+	}
 	return nil, nil
 }
