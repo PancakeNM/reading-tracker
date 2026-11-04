@@ -50,6 +50,13 @@ type ReadingStatus struct {
 	Name string
 }
 
+const (
+	StatusWantToRead int64 = 1
+	StatusReading    int64 = 2
+	StatusRead       int64 = 3
+	StatusAbandoned  int64 = 4
+)
+
 type ShelfItem struct {
 	ID         int64
 	UserID     int64

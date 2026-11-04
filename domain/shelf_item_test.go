@@ -27,6 +27,20 @@ func TestUpdateTextProgressErrors(t *testing.T) {
 			page:    101,
 			wantErr: ErrPageExceedsTotal,
 		},
+		{
+			name:    "book is read",
+			item:    ShelfItem{StatusID: StatusRead},
+			book:    TextBook{TotalPages: 100},
+			page:    50,
+			wantErr: ErrFinishedBookUpdate,
+		},
+		{
+			name:    "book is abandoned",
+			item:    ShelfItem{StatusID: StatusAbandoned},
+			book:    TextBook{TotalPages: 100},
+			page:    50,
+			wantErr: ErrFinishedBookUpdate,
+		},
 	}
 
 	for _, tt := range tests {
