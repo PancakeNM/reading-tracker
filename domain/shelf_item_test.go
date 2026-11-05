@@ -68,6 +68,13 @@ func TestUpdateTextProgress(t *testing.T) {
 			page:    50,
 			wantLog: &ReadingLog{UserID: 1, BookID: 2, Page: new(50)},
 		},
+		{
+			name:    "zero page",
+			item:    ShelfItem{UserID: 1, BookID: 2, StatusID: StatusReading},
+			book:    TextBook{TotalPages: 100},
+			page:    0,
+			wantLog: nil,
+		},
 	}
 
 	for _, tt := range tests {
