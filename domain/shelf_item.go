@@ -1,6 +1,9 @@
 package domain
 
-import "errors"
+import (
+	"errors"
+	"time"
+)
 
 var (
 	ErrNegativePageValue  = errors.New("page value must not be negative")
@@ -18,5 +21,10 @@ func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, er
 	if s.StatusID == StatusRead || s.StatusID == StatusAbandoned {
 		return nil, ErrFinishedBookUpdate
 	}
-	return nil, nil
+	return &ReadingLog{
+		UserID: s.UserID,
+		BookID: s.BookID,
+		Date:   time.Now(),
+		Page:   &page,
+	}, nil
 }
