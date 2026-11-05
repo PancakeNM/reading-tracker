@@ -88,8 +88,10 @@ func TestUpdateTextProgress(t *testing.T) {
 			if log.UserID != tt.wantLog.UserID || log.BookID != tt.wantLog.BookID {
 				t.Errorf("log UserID/BookID = %d/%d, want %d/%d", log.UserID, log.BookID, tt.wantLog.UserID, tt.wantLog.BookID)
 			}
-			if log.Page == nil || *log.Page != *tt.wantLog.Page {
-				t.Errorf("log Page = %v, want %d", log.Page, *tt.wantLog.Page)
+			if log.Page == nil {
+				t.Errorf("log Page = nil, want %d", *tt.wantLog.Page)
+			} else if *log.Page != *tt.wantLog.Page {
+				t.Errorf("log Page = %d, want %d", *log.Page, *tt.wantLog.Page)
 			}
 			if log.Date.IsZero() {
 				t.Errorf("log Date is not set")
