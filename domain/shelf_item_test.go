@@ -3,6 +3,7 @@ package domain
 import (
 	"errors"
 	"testing"
+	"time"
 )
 
 func TestUpdateTextProgressErrors(t *testing.T) {
@@ -102,6 +103,31 @@ func TestUpdateTextProgress(t *testing.T) {
 			}
 			if log.Date.IsZero() {
 				t.Errorf("log Date is not set")
+			}
+		})
+	}
+}
+
+func TestFinishErrors(t *testing.T) {
+	tests := []struct {
+		name    string
+		item    ShelfItem
+		date    time.Time
+		wantErr error
+	}{
+		{
+			name:    "finish date in future",
+			item:    ShelfItem{},
+			date:    time.Now().Add(24 * time.Hour),
+			wantErr: ErrFinishDateInFuture,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := tt.item.Finish(tt.date)
+			if !errors.Is(err, tt.wantErr) {
+				t.Errorf("Finish() error = %v, want %v", err, tt.wantErr)
 			}
 		})
 	}

@@ -9,6 +9,7 @@ var (
 	ErrNegativePageValue  = errors.New("page value must not be negative")
 	ErrPageExceedsTotal   = errors.New("page value exceeds total pages")
 	ErrFinishedBookUpdate = errors.New("cannot update progress of a finished book")
+	ErrFinishDateInFuture = errors.New("finish date must not be in the future")
 )
 
 func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, error) {
@@ -30,4 +31,8 @@ func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, er
 		Date:   time.Now(),
 		Page:   &page,
 	}, nil
+}
+
+func (s *ShelfItem) Finish(date time.Time) error {
+	return nil
 }
