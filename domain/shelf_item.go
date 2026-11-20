@@ -34,5 +34,8 @@ func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, er
 }
 
 func (s *ShelfItem) Finish(date time.Time) error {
+	if date.After(time.Now()) {
+		return ErrFinishDateInFuture
+	}
 	return nil
 }
