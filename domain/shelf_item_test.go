@@ -109,6 +109,7 @@ func TestUpdateTextProgress(t *testing.T) {
 }
 
 func TestFinishErrors(t *testing.T) {
+	start := time.Now().Add(-48 * time.Hour)
 	tests := []struct {
 		name    string
 		item    ShelfItem
@@ -120,6 +121,12 @@ func TestFinishErrors(t *testing.T) {
 			item:    ShelfItem{},
 			date:    time.Now().Add(24 * time.Hour),
 			wantErr: ErrFinishDateInFuture,
+		},
+		{
+			name:    "finish date before start",
+			item:    ShelfItem{StartDate: &start},
+			date:    start.Add(-24 * time.Hour),
+			wantErr: ErrFinishPreceedsStart,
 		},
 	}
 
