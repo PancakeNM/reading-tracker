@@ -41,5 +41,7 @@ func (s *ShelfItem) Finish(date time.Time) error {
 	if s.StartDate != nil && date.Before(*s.StartDate) {
 		return ErrFinishPreceedsStart
 	}
+	s.FinishDate = &date
+	s.StatusID = StatusRead
 	return nil
 }
