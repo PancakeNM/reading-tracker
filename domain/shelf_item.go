@@ -11,6 +11,7 @@ var (
 	ErrFinishedBookUpdate  = errors.New("cannot update progress of a finished book")
 	ErrFinishDateInFuture  = errors.New("finish date must not be in the future")
 	ErrFinishPreceedsStart = errors.New("finish date precedes start date")
+	ErrNegativeTimeValue   = errors.New("time value must not be negative")
 )
 
 func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, error) {
@@ -52,4 +53,8 @@ func (s *ShelfItem) Finish(date time.Time) error {
 	s.FinishDate = &date
 	s.StatusID = StatusRead
 	return nil
+}
+
+func (s *ShelfItem) UpdateAudioProgress(book AudioBook, second int64) (*ReadingLog, error) {
+	return nil, nil
 }

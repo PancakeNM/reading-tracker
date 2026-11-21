@@ -54,6 +54,33 @@ func TestUpdateTextProgressErrors(t *testing.T) {
 	}
 }
 
+func TestUpdateAudioProgressErrors(t *testing.T) {
+	tests := []struct {
+		name    string
+		item    ShelfItem
+		book    AudioBook
+		second  int64
+		wantErr error
+	}{
+		{
+			name:    "negative time",
+			item:    ShelfItem{},
+			book:    AudioBook{Duration: 100},
+			second:  -1,
+			wantErr: ErrNegativeTimeValue,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := tt.item.UpdateAudioProgress(tt.book, tt.second)
+			if !errors.Is(err, tt.wantErr) {
+				t.Errorf("UpdateAudioProgress(second=%d) error = %v, want %v", tt.second, err, tt.wantErr)
+			}
+		})
+	}
+}
+
 func TestUpdateTextProgress(t *testing.T) {
 	tests := []struct {
 		name    string
