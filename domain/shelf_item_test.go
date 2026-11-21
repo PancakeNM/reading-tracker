@@ -139,3 +139,43 @@ func TestFinishErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestFinish(t *testing.T) {
+	start := time.Now().Add(-48 * time.Hour)
+	finish := time.Now().Add(-24 * time.Hour)
+	tests := []struct {
+		name       string
+		item       ShelfItem
+		date       time.Time
+		wantStatus int64
+		wantStart  time.Time
+		wantFinish time.Time
+	}{
+		{
+			name:       "finish with existing start",
+			item:       ShelfItem{StatusID: StatusReading, StartDate: &start},
+			date:       finish,
+			wantStatus: StatusRead,
+			wantStart:  start,
+			wantFinish: finish,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := tt.item.Finish(tt.date)
+			if err != nil {
+				t.Fatalf("Finish() error = %v, want nil", err)
+			}
+			if tt.item.StatusID != tt.wantStatus {
+				t.Errorf("StatusID = %d, want %d", tt.item.StatusID, tt.wantStatus)
+			}
+			if tt.item.StartDate == nil || !tt.item.StartDate.Equal(tt.wantStart) {
+				t.Errorf("StartDate = %v, want %v", tt.item.StartDate, tt.wantStart)
+			}
+			if tt.item.FinishDate == nil || !tt.item.FinishDate.Equal(tt.wantFinish) {
+				t.Errorf("FinishDate = %v, want %v", tt.item.FinishDate, tt.wantFinish)
+			}
+		})
+	}
+}
