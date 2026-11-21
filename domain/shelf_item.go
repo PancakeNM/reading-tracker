@@ -12,6 +12,7 @@ var (
 	ErrFinishDateInFuture  = errors.New("finish date must not be in the future")
 	ErrFinishPreceedsStart = errors.New("finish date precedes start date")
 	ErrNegativeTimeValue   = errors.New("time value must not be negative")
+	ErrTimeExceedsTotal    = errors.New("time value exceeds total duration")
 )
 
 func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, error) {

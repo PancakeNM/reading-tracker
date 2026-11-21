@@ -69,6 +69,13 @@ func TestUpdateAudioProgressErrors(t *testing.T) {
 			second:  -1,
 			wantErr: ErrNegativeTimeValue,
 		},
+		{
+			name:    "time exceeds total",
+			item:    ShelfItem{},
+			book:    AudioBook{Duration: 100},
+			second:  101,
+			wantErr: ErrTimeExceedsTotal,
+		},
 	}
 
 	for _, tt := range tests {
