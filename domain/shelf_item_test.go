@@ -108,6 +108,45 @@ func TestUpdateTextProgress(t *testing.T) {
 	}
 }
 
+func TestUpdateTextProgressFinishes(t *testing.T) {
+	tests := []struct {
+		name string
+		item ShelfItem
+		book TextBook
+		page int
+	}{
+		{
+			name: "last page",
+			item: ShelfItem{UserID: 1, BookID: 2, StatusID: StatusReading},
+			book: TextBook{TotalPages: 100},
+			page: 100,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			log, err := tt.item.UpdateTextProgress(tt.book, tt.page)
+			if err != nil {
+				t.Fatalf("UpdateTextProgress(page=%d) error = %v, want nil", tt.page, err)
+			}
+			if log == nil {
+				t.Fatalf("UpdateTextProgress(page=%d) returned nil log, want a log", tt.page)
+			}
+			if log.Page == nil {
+				t.Errorf("log Page = nil, want %d", tt.page)
+			} else if *log.Page != tt.page {
+				t.Errorf("log Page = %d, want %d", *log.Page, tt.page)
+			}
+			if tt.item.StatusID != StatusRead {
+				t.Errorf("StatusID = %d, want %d", tt.item.StatusID, StatusRead)
+			}
+			if tt.item.FinishDate == nil {
+				t.Errorf("FinishDate is not set")
+			}
+		})
+	}
+}
+
 func TestFinishErrors(t *testing.T) {
 	start := time.Now().Add(-48 * time.Hour)
 	tests := []struct {
