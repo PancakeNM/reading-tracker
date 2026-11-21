@@ -38,5 +38,8 @@ func (s *ShelfItem) Finish(date time.Time) error {
 	if date.After(time.Now()) {
 		return ErrFinishDateInFuture
 	}
+	if s.StartDate != nil && date.Before(*s.StartDate) {
+		return ErrFinishPreceedsStart
+	}
 	return nil
 }
