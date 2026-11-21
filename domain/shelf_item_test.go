@@ -159,6 +159,14 @@ func TestFinish(t *testing.T) {
 			wantStart:  start,
 			wantFinish: finish,
 		},
+		{
+			name:       "finish without start",
+			item:       ShelfItem{StatusID: StatusReading},
+			date:       finish,
+			wantStatus: StatusRead,
+			wantStart:  finish,
+			wantFinish: finish,
+		},
 	}
 
 	for _, tt := range tests {
