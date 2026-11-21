@@ -56,5 +56,8 @@ func (s *ShelfItem) Finish(date time.Time) error {
 }
 
 func (s *ShelfItem) UpdateAudioProgress(book AudioBook, second int64) (*ReadingLog, error) {
+	if second < 0 {
+		return nil, ErrNegativeTimeValue
+	}
 	return nil, nil
 }
