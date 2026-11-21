@@ -26,6 +26,11 @@ func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, er
 	if page == 0 {
 		return nil, nil
 	}
+	if page == book.TotalPages {
+		if err := s.Finish(time.Now()); err != nil {
+			return nil, err
+		}
+	}
 	return &ReadingLog{
 		UserID: s.UserID,
 		BookID: s.BookID,
