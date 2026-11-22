@@ -76,6 +76,20 @@ func TestUpdateAudioProgressErrors(t *testing.T) {
 			second:  101,
 			wantErr: ErrTimeExceedsTotal,
 		},
+		{
+			name:    "book is read",
+			item:    ShelfItem{StatusID: StatusRead},
+			book:    AudioBook{Duration: 100},
+			second:  50,
+			wantErr: ErrFinishedBookUpdate,
+		},
+		{
+			name:    "book is abandoned",
+			item:    ShelfItem{StatusID: StatusAbandoned},
+			book:    AudioBook{Duration: 100},
+			second:  50,
+			wantErr: ErrFinishedBookUpdate,
+		},
 	}
 
 	for _, tt := range tests {
