@@ -102,6 +102,53 @@ func TestUpdateAudioProgressErrors(t *testing.T) {
 	}
 }
 
+func TestUpdateAudioProgress(t *testing.T) {
+	tests := []struct {
+		name    string
+		item    ShelfItem
+		book    AudioBook
+		second  int64
+		wantLog *ReadingLog
+	}{
+		{
+			name:    "regular second",
+			item:    ShelfItem{UserID: 1, BookID: 2, StatusID: StatusReading},
+			book:    AudioBook{Duration: 100},
+			second:  50,
+			wantLog: &ReadingLog{UserID: 1, BookID: 2, Second: new(int64(50))},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			log, err := tt.item.UpdateAudioProgress(tt.book, tt.second)
+			if err != nil {
+				t.Fatalf("UpdateAudioProgress(second=%d) error = %v, want nil", tt.second, err)
+			}
+			if tt.wantLog == nil {
+				if log != nil {
+					t.Errorf("UpdateAudioProgress(second=%d) returned a log, want nil", tt.second)
+				}
+				return
+			}
+			if log == nil {
+				t.Fatalf("UpdateAudioProgress(second=%d) returned nil log, want a log", tt.second)
+			}
+			if log.UserID != tt.wantLog.UserID || log.BookID != tt.wantLog.BookID {
+				t.Errorf("log UserID/BookID = %d/%d, want %d/%d", log.UserID, log.BookID, tt.wantLog.UserID, tt.wantLog.BookID)
+			}
+			if log.Second == nil {
+				t.Errorf("log Second = nil, want %d", *tt.wantLog.Second)
+			} else if *log.Second != *tt.wantLog.Second {
+				t.Errorf("log Second = %d, want %d", *log.Second, *tt.wantLog.Second)
+			}
+			if log.Date.IsZero() {
+				t.Errorf("log Date is not set")
+			}
+		})
+	}
+}
+
 func TestUpdateTextProgress(t *testing.T) {
 	tests := []struct {
 		name    string
