@@ -117,6 +117,13 @@ func TestUpdateAudioProgress(t *testing.T) {
 			second:  50,
 			wantLog: &ReadingLog{UserID: 1, BookID: 2, Second: new(int64(50))},
 		},
+		{
+			name:    "zero second",
+			item:    ShelfItem{UserID: 1, BookID: 2, StatusID: StatusReading},
+			book:    AudioBook{Duration: 100},
+			second:  0,
+			wantLog: nil,
+		},
 	}
 
 	for _, tt := range tests {
