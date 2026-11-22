@@ -66,6 +66,9 @@ func (s *ShelfItem) UpdateAudioProgress(book AudioBook, second int64) (*ReadingL
 	if s.StatusID == StatusRead || s.StatusID == StatusAbandoned {
 		return nil, ErrFinishedBookUpdate
 	}
+	if second == 0 {
+		return nil, nil
+	}
 	return &ReadingLog{
 		UserID: s.UserID,
 		BookID: s.BookID,
