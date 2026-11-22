@@ -156,6 +156,45 @@ func TestUpdateAudioProgress(t *testing.T) {
 	}
 }
 
+func TestUpdateAudioProgressFinishes(t *testing.T) {
+	tests := []struct {
+		name   string
+		item   ShelfItem
+		book   AudioBook
+		second int64
+	}{
+		{
+			name:   "last second",
+			item:   ShelfItem{UserID: 1, BookID: 2, StatusID: StatusReading},
+			book:   AudioBook{Duration: 100},
+			second: 100,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			log, err := tt.item.UpdateAudioProgress(tt.book, tt.second)
+			if err != nil {
+				t.Fatalf("UpdateAudioProgress(second=%d) error = %v, want nil", tt.second, err)
+			}
+			if log == nil {
+				t.Fatalf("UpdateAudioProgress(second=%d) returned nil log, want a log", tt.second)
+			}
+			if log.Second == nil {
+				t.Errorf("log Second = nil, want %d", tt.second)
+			} else if *log.Second != tt.second {
+				t.Errorf("log Second = %d, want %d", *log.Second, tt.second)
+			}
+			if tt.item.StatusID != StatusRead {
+				t.Errorf("StatusID = %d, want %d", tt.item.StatusID, StatusRead)
+			}
+			if tt.item.FinishDate == nil {
+				t.Errorf("FinishDate is not set")
+			}
+		})
+	}
+}
+
 func TestUpdateTextProgress(t *testing.T) {
 	tests := []struct {
 		name    string
