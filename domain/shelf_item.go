@@ -69,6 +69,11 @@ func (s *ShelfItem) UpdateAudioProgress(book AudioBook, second int64) (*ReadingL
 	if second == 0 {
 		return nil, nil
 	}
+	if second == book.Duration {
+		if err := s.Finish(time.Now()); err != nil {
+			return nil, err
+		}
+	}
 	return &ReadingLog{
 		UserID: s.UserID,
 		BookID: s.BookID,
