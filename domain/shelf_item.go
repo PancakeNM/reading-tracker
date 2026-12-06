@@ -84,5 +84,8 @@ func (s *ShelfItem) UpdateAudioProgress(book AudioBook, second int64) (*ReadingL
 }
 
 func (s *ShelfItem) ChangeStatus(statusID int64) error {
+	if statusID != StatusWantToRead && statusID != StatusReading && statusID != StatusRead && statusID != StatusAbandoned {
+		return ErrUnknownStatus
+	}
 	return nil
 }
