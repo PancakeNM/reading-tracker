@@ -67,6 +67,14 @@ func TestNewReview(t *testing.T) {
 			text:     "   ",
 			wantText: "",
 		},
+		{
+			name:     "empty text",
+			userID:   1,
+			bookID:   2,
+			rating:   4,
+			text:     "",
+			wantText: "",
+		},
 	}
 
 	for _, tt := range tests {
