@@ -87,5 +87,6 @@ func (s *ShelfItem) ChangeStatus(statusID int64) error {
 	if statusID != StatusWantToRead && statusID != StatusReading && statusID != StatusRead && statusID != StatusAbandoned {
 		return ErrUnknownStatus
 	}
+	s.StatusID = statusID
 	return nil
 }
