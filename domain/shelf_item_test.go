@@ -392,3 +392,31 @@ func TestChangeStatusErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestChangeStatus(t *testing.T) {
+	tests := []struct {
+		name       string
+		item       ShelfItem
+		statusID   int64
+		wantStatus int64
+	}{
+		{
+			name:       "change to read",
+			item:       ShelfItem{StatusID: StatusReading},
+			statusID:   StatusRead,
+			wantStatus: StatusRead,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := tt.item.ChangeStatus(tt.statusID)
+			if err != nil {
+				t.Fatalf("ChangeStatus(%d) error = %v, want nil", tt.statusID, err)
+			}
+			if tt.item.StatusID != tt.wantStatus {
+				t.Errorf("StatusID = %d, want %d", tt.item.StatusID, tt.wantStatus)
+			}
+		})
+	}
+}
