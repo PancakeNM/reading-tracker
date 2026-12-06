@@ -13,6 +13,7 @@ var (
 	ErrFinishPreceedsStart = errors.New("finish date precedes start date")
 	ErrNegativeTimeValue   = errors.New("time value must not be negative")
 	ErrTimeExceedsTotal    = errors.New("time value exceeds total duration")
+	ErrUnknownStatus       = errors.New("unknown reading status")
 )
 
 func (s *ShelfItem) UpdateTextProgress(book TextBook, page int) (*ReadingLog, error) {
@@ -80,4 +81,8 @@ func (s *ShelfItem) UpdateAudioProgress(book AudioBook, second int64) (*ReadingL
 		Date:   time.Now(),
 		Second: &second,
 	}, nil
+}
+
+func (s *ShelfItem) ChangeStatus(statusID int64) error {
+	return nil
 }

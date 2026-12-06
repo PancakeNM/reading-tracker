@@ -367,3 +367,28 @@ func TestFinish(t *testing.T) {
 		})
 	}
 }
+
+func TestChangeStatusErrors(t *testing.T) {
+	tests := []struct {
+		name     string
+		item     ShelfItem
+		statusID int64
+		wantErr  error
+	}{
+		{
+			name:     "unknown status",
+			item:     ShelfItem{StatusID: StatusReading},
+			statusID: 0,
+			wantErr:  ErrUnknownStatus,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := tt.item.ChangeStatus(tt.statusID)
+			if !errors.Is(err, tt.wantErr) {
+				t.Errorf("ChangeStatus(%d) error = %v, want %v", tt.statusID, err, tt.wantErr)
+			}
+		})
+	}
+}
