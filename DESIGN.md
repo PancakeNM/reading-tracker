@@ -125,7 +125,7 @@ type Series struct {
 
 ### 4.8. ReadingStatus
 
-Статус записи на полке. 1-to-many к ShelfItem. Стартовый набор: хочу прочитать, читаю, прочитал.
+Статус записи на полке. 1-to-many к ShelfItem. Стартовый набор: хочу прочитать, читаю, прочитал, бросил.
 
 ```
 type ReadingStatus struct {
@@ -140,16 +140,18 @@ type ReadingStatus struct {
 
 ```
 type ShelfItem struct {
-	ID       long
-	UserID   long // many-to-1 к User
-	BookID   long // many-to-1 к Book
-	StatusID long // many-to-1 к ReadingStatus
+	ID       	long
+	UserID   	long // many-to-1 к User
+	BookID   	long // many-to-1 к Book
+	StatusID 	long // many-to-1 к ReadingStatus
+	StartDate 	*Date
+	FinishDate 	*Date
 }
 ```
 
 ### 4.10. ReadingLog
 
-Сколько прочитано за один подход. Не зависит от ShelfItem. Удаление ShelfItem эти записи не удаляет.
+На каком моменте остановились. Не зависит от ShelfItem. Удаление ShelfItem эти записи не удаляет.
 
 ```
 type ReadingLog struct {
@@ -157,8 +159,8 @@ type ReadingLog struct {
 	UserID  long // many-to-1 к User
 	BookID  long // many-to-1 к Book
 	Date    Date
-	Pages   *int
-	Seconds *long // секунды
+	Page   *int
+	Second *long // секунды
 	Comment *string
 }
 ```
